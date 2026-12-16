@@ -5,310 +5,486 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Painel da Casa">
-<meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#111923">
-<title>Painel da Casa</title>
+<meta name="apple-mobile-web-app-title" content="Orbit">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0a0c18">
+<title>Orbit · Montenegro</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#060e19;color:#eff7ff;font:2.1vmin Arial,sans-serif}
-main{height:100vh;padding:2.4vmin 3vmin;background:radial-gradient(ellipse at 12% 0,#103451,transparent 54%)}
-header,.row,.line,.market,.head,.middle{display:-webkit-flex;display:flex;align-items:center;justify-content:space-between}
-header{height:7%;letter-spacing:.12em;font-size:1.8vmin;font-weight:bold}
-.logo{font-size:2.6vmin;letter-spacing:.18em}
-em,.accent,a{color:#5ce7ef;font-style:normal}
-button,textarea{font:inherit;color:inherit;background:#152c41;border:1px solid #31506a;border-radius:1vmin;padding:1vmin 1.6vmin}
-button{cursor:pointer}
-.row{height:32%;margin:1.5vh 0}
-.box{background:#0d1b2b;border:1px solid #263e54;border-radius:2vmin;padding:2.1vmin 2.5vmin;height:100%;overflow:hidden;position:relative}
-.left{width:42%}.right{width:56.7%}
-.hero{background:linear-gradient(120deg,#123c57,#0c2338)}
-.hero:after{content:"";position:absolute;right:-13vmin;top:-7vmin;width:35vmin;height:35vmin;border-radius:50%;background:repeating-radial-gradient(circle,transparent 0,transparent 1.2vmin,#28607a 1.3vmin,transparent 1.4vmin);opacity:.45}
-.hero div{position:relative;z-index:1}
-.label{font:bold 1.75vmin Arial;letter-spacing:.13em;text-transform:uppercase;color:#78dbe9}
-#clock{font-size:15vmin;letter-spacing:-.065em;line-height:1.14;font-weight:bold}
-#seconds{font:3.6vmin monospace;color:#69dce8;margin-left:1.6vmin}
-#date{font-size:2.6vmin}
-small,a{font-size:1.65vmin;color:#a4bbce;text-decoration:none}
-.middle{height:43%;justify-content:flex-start}
-#temp{font:bold 6vmin Arial;margin-right:2vmin}
-#condition{font-size:2.5vmin}
-#icon{font:6vmin Arial;color:#ffcb66;margin-right:1.5vmin}
-#forecast{display:flex;border-top:1px solid #294055;padding-top:1.2vmin}
-.day{width:33.33%;line-height:1.36}
-.day span,.day strong{display:block}
-.day span{font-size:1.75vmin;color:#9ebace}
-.day strong{font-size:2.5vmin}
-.market{height:16%;margin-bottom:1.5vh}
-.quote{width:32.45%;padding:1.6vmin 2vmin}
-.coin{display:inline-block;color:#65e7b3;margin-right:1vmin;font-size:2.4vmin}
-.quote:nth-child(2) .coin{color:#8caaff}.quote:last-child .coin{color:#ffb556}
-.price{font-size:3.6vmin;font-weight:bold;letter-spacing:-.04em;line-height:1.4}
-.bottom{height:38%;margin:0}
-.news{width:65%}.memo{width:33.7%}
-#stories{height:89%;margin-top:1vmin}
-.story{display:flex;align-items:center;height:33%;border-top:1px solid #21374a;font-size:2.35vmin;color:#eff7ff;line-height:1.22}
-.story span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.story:before{content:"";border-radius:50%;background:#56ddeb;width:.85vmin;height:.85vmin;flex:none;margin-right:1.5vmin}
-ul{padding:0;list-style:none;margin:1vmin 0}
-li{padding:1vmin 0;border-top:1px solid #263e54;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-li:before{content:"✓";margin-right:1vmin;color:#62e6b5}
-#empty-notes{color:#9bb1c6;line-height:1.5}
-#settings{position:fixed;z-index:4;top:10%;left:10%;width:80%;height:auto;box-shadow:0 0 0 120vh rgba(0,5,12,.85);font-size:18px}
-textarea{width:100%;display:block;margin:2vh 0;height:30vh}
+body{margin:0;background:#090b16;color:#faf9ff;font:2.1vmin -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;-webkit-text-size-adjust:100%}
+button,textarea{color:inherit;font:inherit;border:0;background:none}
+button{cursor:pointer;padding:0;min-height:4vmin}
+a{color:inherit;text-decoration:none}
 [hidden]{display:none!important}
-.night main{filter:brightness(.67);-webkit-filter:brightness(.67)}
-@media(orientation:portrait){#clock{font-size:11vmin}#seconds{font-size:2.5vmin}.row{height:27%}.bottom{height:44%}.price{font-size:3vmin}.market{height:14%}.hero{padding-top:5vh}#date{font-size:3vmin}.story{font-size:2.7vmin}.story span{-webkit-line-clamp:3}li{white-space:normal;overflow-wrap:break-word;max-height:7vh}.quote small{font-size:1.5vmin}}
+main{padding:0 2.3vmin;height:100vh;background:radial-gradient(ellipse at 55% -10%,#232445,transparent 62%),#090b16}
+.row,header,.brand,.status,.title,.now,.markets,.news,.heading,.story,footer,.meta,.forecast,.controls,.dial,.price,.details,.line{display:-webkit-flex;display:flex;align-items:center;justify-content:space-between}
+header{height:8vh}
+.brand{font-weight:750;letter-spacing:.22em;font-size:2.4vmin}
+.logo{width:2.8vmin;height:2.8vmin;margin:0 1.7vmin 0 .8vmin;border-radius:50%;background:linear-gradient(135deg,#f6d4ff,#9f89ff 60%,#664cc4);position:relative;box-shadow:0 0 2vmin #7563b8}
+.logo:after{content:"";position:absolute;border:.17vmin solid #e4ddff;border-top-color:transparent;width:150%;height:38%;top:24%;left:-32%;border-radius:50%;transform:rotate(-30deg)}
+.status,small,.meta,.details,.line{color:#b4b7cf;font-size:1.72vmin}
+.light{display:inline-block;width:1vmin;height:1vmin;border-radius:50%;background:#54e9bd;box-shadow:0 0 1.2vmin #36b68a;margin-right:1vmin}
+.warn{color:#ffcb8c!important}
+.warn .light{background:#ffc273;box-shadow:none}
+#edit,.action{background:#22253b;border:1px solid #393d58;border-radius:1.5vmin;padding:.8vmin 1.7vmin;font-size:1.9vmin;margin-left:2vmin}
+.panel{background:#141729;border:1px solid #2b2e46;border-radius:2.2vmin;overflow:hidden;position:relative}
+.hero{height:32vh;background:#22243e}
+canvas{position:absolute;top:0;left:0;width:100%;height:100%}
+.clockbox{position:relative;padding-left:3.1vmin;width:51%;text-shadow:0 .4vmin 2vmin #101129}
+.eyebrow{font-size:1.85vmin;font-weight:650;letter-spacing:.12em;text-transform:uppercase}
+.dial{justify-content:flex-start;align-items:baseline}
+#clock{font-size:15.2vmin;font-weight:650;letter-spacing:-.065em;line-height:1.13;font-variant-numeric:tabular-nums}
+#seconds{font-size:4.5vmin;color:#ffdfcf;margin-left:1.4vmin;font-variant-numeric:tabular-nums}
+#date{font-size:2.55vmin;font-weight:500}
+.weather{position:relative;height:100%;width:46%;padding:1.9vmin 2.6vmin;background:linear-gradient(105deg,rgba(16,18,43,.83),rgba(13,17,39,.98));border-left:1px solid rgba(230,225,255,.16)}
+.now{height:43%;justify-content:flex-start}
+#temp{font-weight:650;font-size:6.6vmin;letter-spacing:-.06em;margin:0 2vmin 0 1.4vmin}
+#condition{font-size:2.3vmin;font-weight:600}
+#icon{font-size:5.3vmin;line-height:1;color:#ffce82}
+.details{margin-top:.5vmin}
+.forecast{border-top:1px solid #ffffff30;height:44%;padding-top:.8vmin}
+.day{line-height:1.4}
+.day strong{font-size:2.4vmin}
+.day span{font-size:1.75vmin;color:#c1c4dc;display:block}
+.day span:last-child{color:#9fdaff}
+.markets,.news{margin-top:1.6vh}
+.markets{height:15vh}
+.quote{width:32.5%;height:100%;padding:1.35vmin 2vmin;background:linear-gradient(115deg,#1c2035,#131526)}
+.currency{display:inline-block;width:3.1vmin;height:3.1vmin;line-height:3.1vmin;color:#101223;background:#74e1bf;text-align:center;border-radius:50%;margin-right:1vmin}
+.quote:nth-child(2) .currency{background:#b5a7ff}
+.quote:last-child .currency{background:#ffbc66}
+.price{height:46%;font-size:3.7vmin;letter-spacing:-.04em;font-weight:650}
+.change{font-size:1.9vmin;font-weight:600;letter-spacing:0}
+.up{color:#6fe3bb}.down{color:#ff8f98}
+.line{font-size:1.65vmin}
+.news{height:33.5vh}
+.column{height:100%;width:49.35%;padding:0 2.3vmin}
+.heading{height:23%;border-bottom:1px solid #30334c}
+.heading b{font-size:2.45vmin;letter-spacing:-.02em}
+.heading b:before{content:"";display:inline-block;width:.53vmin;height:2.2vmin;border-radius:.5vmin;vertical-align:-.23vmin;margin-right:1.1vmin;background:#ffb283}
+.column:last-child .heading b:before{background:#ae9aff}
+.next{font-size:3vmin;width:4.3vmin;color:#d2cdea}
+.stories{height:77%}
+.story{height:50%;align-items:flex-start;justify-content:center;flex-direction:column;border-bottom:1px solid #2b2e46}
+.story:last-child{border:0}
+.meta{font-size:1.72vmin;margin-bottom:.5vmin;color:#ffc29b}
+.column:last-child .meta{color:#c2b5ff}
+.headline{font-weight:500;font-size:2.27vmin;line-height:1.19;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.story:active,.next:active{color:#c0adff}
+footer{height:8.3vh;color:#d0d2e6;font-size:1.95vmin}
+#note{max-width:65%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:left}
+#note b{color:#c3b4ff;margin-right:1.3vmin}
+#sync{font-size:1.8vmin;color:#c2c7de}
+.overlay{position:fixed;inset:0;top:0;left:0;right:0;bottom:0;background:rgba(5,6,15,.82);overflow:auto;padding:4vh 0;z-index:3}
+form{margin:auto;width:90%;max-width:600px;padding:3vmin;font-size:16px}
+form b{font-size:22px}
+form .line{font-size:15px;padding:9px 0;border-bottom:1px solid #353650}
+form button{min-height:40px}
+form .action{font-size:16px}
+form label{display:block;margin:16px 0 8px}
+textarea{background:#0c0f1f;border:1px solid #393d58;width:100%;border-radius:10px;padding:10px;height:18vh}
+#save{background:#b8a8ff;color:#121326}
+.night main{-webkit-filter:brightness(.64);filter:brightness(.64)}
+@media(orientation:portrait){
+header{height:7vh}.hero{height:30vh}.clockbox{width:48%;padding-left:2vmin}#clock{font-size:12vmin}#seconds{font-size:3.2vmin}#date{max-width:33vmin;font-size:3vmin}.weather{width:51%;padding:3vmin 1.7vmin}.now{height:46%}#icon{font-size:4vmin}#temp{font-size:5.6vmin}.details{display:block}
+.markets{height:12vh}.quote{padding:1.5vmin}.price{font-size:3.15vmin}.change{font-size:1.65vmin}.news{height:39vh}.headline{font-size:2.7vmin;-webkit-line-clamp:4}.meta,.heading small{font-size:1.9vmin}.heading{height:18%}.stories{height:82%}.heading b{font-size:2.6vmin}.next{width:3vmin}.column{padding:0 1.7vmin}
+}
+@media(min-aspect-ratio:17/10){main{padding:0 3.2vmin}.headline{font-size:2.55vmin}.quote{padding-left:3vmin;padding-right:3vmin}.weather{width:42%}.clockbox{padding-left:5vmin}}
 </style>
 </head>
 <body>
 <main>
-<header><div class="logo"><em>◈</em> ORBIT</div><div>MONTENEGRO <em> / </em> RS</div><button id="edit">Ajustes</button></header>
-<div class="row">
-<section class="box left hero"><div class="label" id="greeting"></div><div><span id="clock"></span><span id="seconds"></span></div><div id="date"></div></section>
-<section class="box right"><div class="head"><div class="label">Tempo local</div><a href="https://open-meteo.com/" id="weather-status">Open-Meteo</a></div>
-<div class="middle"><span id="icon"></span><span id="temp"></span><span id="condition">Consultando…</span></div><div id="forecast"></div></section>
+<header><div class="brand"><i class="logo"></i>ORBIT</div><div class="controls"><button class="status" id="state"><i class="light"></i><span id="status">Consultando fontes…</span></button><button id="edit">Ajustes</button></div></header>
+<section class="hero panel row">
+<canvas id="sky" aria-hidden="true"></canvas>
+<div class="clockbox"><div class="eyebrow" id="greeting"></div><div class="dial"><span id="clock"></span><span id="seconds"></span></div><div id="date"></div></div>
+<div class="weather">
+<div class="title"><b class="eyebrow">Montenegro · RS</b><a href="https://open-meteo.com/" target="_blank" rel="noopener"><small id="weatherAt">Open-Meteo</small></a></div>
+<div class="now"><div id="icon"></div><div id="temp">—</div><div><div id="condition">Consultando…</div><div class="details" id="feel"></div></div></div>
+<div class="forecast" id="forecast"></div>
+</div></section>
+<div class="markets" id="markets"></div>
+<div class="news">
+<section class="column panel"><div class="heading"><b>Vale dos Sinos</b><div class="controls"><small id="localAt">ABCmais</small><button class="next" id="localNext" aria-label="Outras notícias regionais">›</button></div></div><div class="stories" id="localStories"></div></section>
+<section class="column panel"><div class="heading"><b>Mundo</b><div class="controls"><small id="worldAt">g1</small><button class="next" id="worldNext" aria-label="Outras notícias do mundo">›</button></div></div><div class="stories" id="worldStories"></div></section>
 </div>
-<div class="market">
-<section class="box quote"><div class="head"><b><i class="coin">$</i>Dólar</b><small>USD / BRL</small></div><div class="price" id="USD">—</div><small id="USDtime">Consultando…</small></section>
-<section class="box quote"><div class="head"><b><i class="coin">€</i>Euro</b><small>EUR / BRL</small></div><div class="price" id="EUR">—</div><small id="EURtime">Consultando…</small></section>
-<section class="box quote"><div class="head"><b><i class="coin">₿</i>Bitcoin</b><small>BTC / BRL</small></div><div class="price" id="BTC">—</div><small id="BTCtime">Consultando…</small></section>
-</div>
-<div class="row bottom">
-<section class="box news"><div class="head"><div class="label">Mundo</div><small id="source">Manchetes internacionais</small></div><div id="stories">Buscando notícias…</div></section>
-<section class="box memo"><div class="head"><div class="label">Mural</div><button id="add">+ Editar</button></div><ul id="notes"></ul><div id="empty-notes">Adicione seus lembretes aqui.</div></section>
-</div>
+<footer><button id="note"><b>Mural</b><span id="memo">Adicionar lembrete</span></button><button id="sync">↻ Atualizar</button></footer>
 </main>
-<form id="settings" class="box" hidden>Lembretes deste aparelho · até cinco linhas<textarea id="notes-input" maxlength="250"></textarea>
-<label><input type="checkbox" id="night"> Escurecer das 22h às 7h</label><p><button>Salvar</button> <button type="button" id="cancel">Cancelar</button></p><small id="warning"></small></form>
+<div class="overlay" id="overlay" hidden>
+<form class="panel" id="settings">
+<div class="row"><b>Últimas consultas</b><button type="button" id="close">Fechar ×</button></div>
+<div id="checks"></div>
+<label for="notes">Mural deste aparelho · até cinco lembretes</label>
+<textarea id="notes" maxlength="250" placeholder="Um por linha"></textarea>
+<label><input type="checkbox" id="night"> Escurecer das 22h às 7h</label>
+<div class="row"><button type="button" id="force">↻ Consultar agora</button><button class="action" id="save">Salvar</button></div>
+<div id="warning"></div>
+</form></div>
 <script>
-(function () {
-  'use strict';
-  function el(id) { return document.getElementById(id); }
-  function put(id, value) { el(id).textContent = value; }
-  function read(key) {
-    try { return JSON.parse(localStorage.getItem('painel-casa-' + key)); }
-    catch (error) { return null; }
+(function(){
+'use strict';
+function el(id){return document.getElementById(id);}
+function put(id,text){el(id).textContent=text;}
+function add(parent,tag,cls,text){
+  var node=document.createElement(tag);
+  node.className=cls;
+  node.textContent=text||'';
+  parent.appendChild(node);
+  return node;
+}
+function read(key){
+  try{return JSON.parse(localStorage.getItem('painel-casa-'+key));}
+  catch(error){return null;}
+}
+function save(key,value){
+  try{localStorage.setItem('painel-casa-'+key,JSON.stringify(value));return true;}
+  catch(error){return false;}
+}
+function pad(n){return ('0'+n).slice(-2);}
+function localDate(ms){return new Date(ms-10800000);}
+function time(ms,full){
+  if(!ms)return '—';
+  var d=localDate(ms);
+  var day=pad(d.getUTCDate())+'/'+pad(d.getUTCMonth()+1);
+  var today=localDate(Date.now()).toISOString().slice(0,10);
+  return (full||d.toISOString().slice(0,10)!==today?day+' ':'')+pad(d.getUTCHours())+':'+pad(d.getUTCMinutes())+(full?':'+pad(d.getUTCSeconds()):'');
+}
+var days=['domingo','segunda-feira','terça-feira','quarta-feira','quinta-feira','sexta-feira','sábado'];
+var months=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
+var options=read('options')||{};
+var notes=options.notes||[],noteIndex=0;
+function mural(){
+  put('memo',notes.length?notes[noteIndex%notes.length]:'Adicionar lembrete');
+  noteIndex++;
+}
+var sceneHour;
+function tick(){
+  var d=localDate(Date.now()),h=d.getUTCHours(),weekday=days[d.getUTCDay()];
+  if(h!==sceneHour){sceneHour=h;landscape();}
+  put('seconds',pad(d.getUTCSeconds()));
+  put('clock',pad(h)+':'+pad(d.getUTCMinutes()));
+  put('date',weekday.charAt(0).toUpperCase()+weekday.slice(1)+', '+d.getUTCDate()+' de '+months[d.getUTCMonth()]);
+  put('greeting',h<5?'Boa madrugada':h<12?'Bom dia':h<18?'Boa tarde':'Boa noite');
+  document.body.className=options.night!==false&&(h>=22||h<7)?'night':'';
+}
+// Draw the landscape once per resize so the iPad can keep the dashboard open.
+function landscape(){
+  var canvas=el('sky'),ctx=canvas.getContext('2d');
+  if(!ctx)return;
+  var w=canvas.width=Math.min(2600,canvas.clientWidth*2);
+  var h=canvas.height=canvas.clientHeight*2;
+  var seed=53;
+  function random(){seed=seed*16807%2147483647;return seed/2147483647;}
+  function circle(x,y,r,color){
+    ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fillStyle=color;ctx.fill();
   }
-  function save(key, value) {
-    try { localStorage.setItem('painel-casa-' + key, JSON.stringify(value)); return true; }
-    catch (error) { return false; }
+  var sky=ctx.createLinearGradient(0,0,0,h);
+  var hour=localDate(Date.now()).getUTCHours();
+  var dark=hour>=19||hour<6;
+  sky.addColorStop(0,'#161732');sky.addColorStop(.39,'#504579');
+  sky.addColorStop(.72,dark?'#6957ac':'#ed8e91');sky.addColorStop(1,dark?'#ab83d0':'#ffb272');
+  ctx.fillStyle=sky;ctx.fillRect(0,0,w,h);
+  var x=w*(w/h < 3 ? .41 : .435),y=h*.49;
+  var halo=ctx.createRadialGradient(x,y,0,x,y,h*.65);
+  halo.addColorStop(0,dark?'#b2c3ff':'#ffe596');halo.addColorStop(.33,dark?'rgba(146,157,246,.6)':'rgba(255,149,100,.65)');halo.addColorStop(1,'rgba(229,112,154,0)');
+  ctx.fillStyle=halo;ctx.fillRect(0,0,w,h);
+  for(var i=0;i<270;i++)circle(random()*w*.6,random()*h*.54,random()*h*.0028,'rgba(255,255,255,'+random()*.8+')');
+  circle(x,y,h*.144,dark?'#eef3ff':'#fff1c2');
+  for(i=1;i<=3;i++){
+    ctx.beginPath();ctx.arc(x,y,h*(.16+i*.078),0,Math.PI*2);
+    ctx.strokeStyle='rgba(255,240,207,.23)';ctx.lineWidth=1;ctx.stroke();
   }
-  function pad(number) { return ('0' + number).slice(-2); }
-  var weekdays = ['domingo','segunda-feira','terça-feira','quarta-feira','quinta-feira','sexta-feira','sábado'];
-  var months = ['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
-  function updateClock() {
-    var brazil = new Date(Date.now() - 3 * 60 * 60 * 1000);
-    put('seconds', pad(brazil.getUTCSeconds()));
-    var hour = brazil.getUTCHours();
-    var weekday = weekdays[brazil.getUTCDay()];
-    put('clock', pad(hour) + ':' + pad(brazil.getUTCMinutes()));
-    put('date', weekday.charAt(0).toUpperCase() + weekday.slice(1) + ', ' + brazil.getUTCDate() + ' de ' + months[brazil.getUTCMonth()]);
-    put('greeting', hour < 5 ? 'Boa madrugada' : hour < 12 ? 'Bom dia' : hour < 18 ? 'Boa tarde' : 'Boa noite');
-    document.body.className = night && (hour >= 22 || hour < 7) ? 'night' : '';
-  }
-
-  function drawNotes() {
-    var list = el('notes');
-    list.textContent = '';
-    el('empty-notes').hidden = notes.length > 0;
-    notes.forEach(function (note) {
-      var item = document.createElement('li');
-      item.textContent = note;
-      list.appendChild(item);
-    });
-  }
-
-  function part(parent, tag, value) {
-    var node = document.createElement(tag);
-    node.textContent = value;
-    parent.appendChild(node);
-  }
-
-  function weatherName(code) {
-    if (code === 0) { return 'Céu limpo'; }
-    if (code <= 2) { return 'Parcialmente nublado'; }
-    if (code === 3) { return 'Encoberto'; }
-    if (code <= 48) { return 'Neblina'; }
-    if (code <= 57) { return 'Garoa'; }
-    if (code <= 67) { return 'Chuva'; }
-    if (code <= 77) { return 'Neve'; }
-    if (code <= 82) { return 'Pancadas de chuva'; }
-    if (code <= 86) { return 'Pancadas de neve'; }
-    return 'Trovoadas';
-  }
-
-  function validWeather(data) {
-    return data && data.current && typeof data.current.temperature_2m === 'number' &&
-      typeof data.current.weather_code === 'number' && data.daily &&
-      Array.isArray(data.daily.time) && Array.isArray(data.daily.temperature_2m_min) &&
-      Array.isArray(data.daily.temperature_2m_max) && Array.isArray(data.daily.precipitation_probability_max);
-  }
-
-  function refreshWeather() {
-    if (requestPending || Date.now() - lastAttempt < 60000) { return; }
-    requestPending = true;
-    lastAttempt = Date.now();
-    var xhr = new XMLHttpRequest();
-    function fail() {
-      requestPending = false;
-      weatherFailed = true;
-      drawWeather();
+  var colors=dark?['#695990','#574582','#3e346d','#2d2b5a','#191e40','#0e1028']:['#ae637e','#834f79','#543f6b','#352e55','#211f3b','#10152a'];
+  colors.forEach(function(color,k){
+    ctx.fillStyle=color;ctx.beginPath();ctx.moveTo(0,h);
+    var noise=0;
+    for(var j=0;j<=w;j+=2){
+      var t=j/w;
+      noise=noise*.93+(random()-.5)*.012;
+      var ridge=.64+.083*k-.17*Math.abs(Math.sin((t-.43)*10+k*.38))+.032*Math.sin(t*73+k*13)+noise;
+      var top=h*ridge;
+      ctx.lineTo(j,top);
+      if(k>=4&&random()<.25){
+        var size=h*(.015+random()*.058)*(k-3);
+        for(var branch=0;branch<4;branch++){
+          ctx.lineTo(j-size*(.16-branch*.025),top-size*branch*.21);
+          ctx.lineTo(j,top-size*(.45+branch*.18));
+          ctx.lineTo(j+size*(.16-branch*.025),top-size*branch*.21);
+        }
+        ctx.lineTo(j,top);
+      }
     }
-    xhr.onload = function () {
+    ctx.lineTo(w,h);ctx.fill();
+  });
+  var shade=ctx.createLinearGradient(0,0,w*.45,0);
+  shade.addColorStop(0,'rgba(11,15,39,.94)');shade.addColorStop(.55,'rgba(17,16,43,.52)');shade.addColorStop(1,'rgba(20,16,48,0)');
+  ctx.fillStyle=shade;ctx.fillRect(0,0,w,h);
+}
+function weatherName(code){
+  if(code===0)return 'Céu limpo';
+  if(code<=2)return 'Poucas nuvens';
+  if(code===3)return 'Encoberto';
+  if(code<=48)return 'Neblina';
+  if(code<=57)return 'Garoa';
+  if(code<=67)return 'Chuva';
+  if(code<=77)return 'Neve';
+  if(code<=82)return 'Pancadas de chuva';
+  return code<=86?'Neve':'Trovoadas';
+}
+var weatherUrl='https://api.open-meteo.com/v1/forecast?latitude=-29.69&longitude=-51.46&current=temperature_2m,weather_code,relative_humidity_2m,apparent_temperature,is_day&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=America%2FSao_Paulo&forecast_days=3';
+function weatherData(data){
+  var c=data.current,d=data.daily;
+  if(!c||typeof c.temperature_2m!=='number'||!d||d.time.length<3)return;
+  return {current:c,daily:d};
+}
+function weatherView(data){
+  var c=data.current,d=data.daily,code=c.weather_code;
+  put('icon',code<2?(c.is_day?'☀':'☾'):code<49?'☁':code>=95?'ϟ':'☂');
+  put('temp',Math.round(c.temperature_2m)+'°');
+  put('condition',weatherName(code));
+  put('feel','Sensação '+Math.round(c.apparent_temperature)+'° · Umidade '+c.relative_humidity_2m+'%');
+  put('weatherAt','Open-Meteo · '+time(Date.parse(c.time+':00-03:00')));
+  put('forecast','');
+  d.time.forEach(function(day,i){
+    var item=add(el('forecast'),'div','day');
+    var weekday=days[new Date(day+'T12:00:00Z').getUTCDay()];
+    add(item,'span','',weekday.slice(0,3).toUpperCase()+' · '+day.slice(-2));
+    add(item,'strong','',Math.round(d.temperature_2m_min[i])+'° / '+Math.round(d.temperature_2m_max[i])+'°');
+    var rain=d.precipitation_probability_max[i];
+    add(item,'span','',rain===null?'—':rain+'% de chuva');
+  });
+}
+var symbols=['USD','EUR','BTC'];
+symbols.forEach(function(s,i){
+  var box=add(el('markets'),'section','quote panel');
+  var title=add(box,'div','title');
+  var name=add(title,'b','');
+  add(name,'span','currency',['$','€','₿'][i]);
+  name.appendChild(document.createTextNode(['Dólar','Euro','Bitcoin'][i]));
+  add(title,'small','',s+' / BRL');
+  var price=add(box,'div','price');
+  add(price,'span','','—').id=s;
+  add(price,'span','change').id=s+'change';
+  add(box,'div','line','Consultando…').id=s+'at';
+});
+function quoteData(data){
+  var result={};
+  symbols.forEach(function(s){
+    var value=data[s+'BRL'];
+    result[s]={price:+value.bid,change:+value.pctChange,at:+value.timestamp*1000,source:'AwesomeAPI'};
+  });
+  return validQuotes(result);
+}
+function coinbase(data){
+  var result={};
+  symbols.forEach(function(s){result[s]={price:1/data.data.rates[s],at:Date.now(),source:'Coinbase'};});
+  return validQuotes(result);
+}
+function validQuotes(result){
+  if(symbols.every(function(s){return result[s].price>0&&isFinite(result[s].price)&&result[s].at>0;}))return result;
+}
+function quoteView(data){
+  symbols.forEach(function(s){
+    var value=data[s],parts=value.price.toFixed(s==='BTC'?0:2).split('.');
+    parts[0]=parts[0].replace(/\B(?=(\d{3})+(?!\d))/g,'.');
+    put(s,'R$ '+parts.join(','));
+    var delta=value.change;
+    put(s+'change',typeof delta==='number'?(delta>0?'▲ ':delta<0?'▼ ':'')+Math.abs(delta).toFixed(2).replace('.',',')+'%':'');
+    el(s+'change').className='change '+(delta>=0?'up':'down');
+    put(s+'at',value.source+' · '+(value.source==='Coinbase'?'consulta ':'')+time(value.at));
+  });
+}
+var regional=/\b(novo hamburgo|s[aã]o leopoldo|vale do[s]? sinos|campo bom|sapiranga|est[aâ]ncia velha|dois irm[aã]os|ivoti|port[aã]o|esteio|sapucaia do sul|araric[aá]|nova hartz|nova santa rita|canoas|lindolfo collor|presidente lucena|santa maria do herval)\b/i;
+function cleanTitle(text){
+  return text.replace(/&#(x?[0-9a-f]+);/gi,function(_,n){
+    return String.fromCharCode(n.charAt(0)==='x'?parseInt(n.slice(1),16):parseInt(n,10));
+  }).replace(/&amp;/g,'&').replace(/&quot;/g,'"').replace(/&nbsp;/g,' ').trim();
+}
+function selectNews(items,local){
+  var found=[],seen={};
+  items.forEach(function(item){
+    if(!item.title||!item.link||!item.at||item.at>Date.now()+300000)return;
+    if(local){
+      if(!/^https:\/\/(www\.)?abcmais\.com\//.test(item.link))return;
+      if(!regional.test(item.title+' '+item.link.replace(/-/g,' ')))return;
+    }else if(!/^https:\/\/(www\.infomoney\.com\.br|g1\.globo\.com|agenciabrasil\.ebc\.com\.br)\//.test(item.link))return;
+    if(!seen[item.link])found.push(item);
+    seen[item.link]=true;
+  });
+  found.sort(function(a,b){return b.at-a.at;});
+  if(found.length)return found.slice(0,10);
+}
+function wordpress(data,source){
+  return selectNews(data.map(function(p){
+    return {title:cleanTitle(p.title.rendered),link:p.link,at:Date.parse(p.date_gmt+'Z'),source:source};
+  }),source==='ABCmais');
+}
+function rss(url,source){
+  return {url:'https://api.rss2json.com/v1/api.json?rss_url='+encodeURIComponent(url),parse:function(data){
+    return selectNews(data.items.map(function(p){
+      return {title:cleanTitle(p.title),link:p.link,at:Date.parse(p.pubDate.replace(' ','T')+'Z'),source:source};
+    }),source==='ABCmais');
+  }};
+}
+var offsets={local:0,world:0};
+function stories(key,advance){
+  var items=feeds[key].data;
+  if(!items)return;
+  var count=Math.ceil(items.length/2);
+  offsets[key]=advance?(offsets[key]+1)%count:0;
+  var start=offsets[key]*2;
+  var box=el(key+'Stories');
+  box.textContent='';
+  put(key+'At',(offsets[key]+1)+' / '+count);
+  for(var i=0;i<Math.min(items.length,2);i++){
+    var article=items[(start+i)%items.length];
+    var a=add(box,'a','story');
+    a.href=article.link;a.target='_blank';a.rel='noopener noreferrer';
+    add(a,'span','meta',article.source+'  ·  '+time(article.at,true).slice(0,-3));
+    add(a,'span','headline',article.title);
+  }
+}
+var feeds={
+  weather:{label:'Tempo',minutes:10,view:weatherView,urls:[{url:weatherUrl,parse:weatherData}]},
+  market:{label:'Cotações',minutes:5,view:quoteView,urls:[
+    {url:'https://economia.awesomeapi.com.br/json/last/USD-BRL,EUR-BRL,BTC-BRL',parse:quoteData},
+    {url:'https://api.coinbase.com/v2/exchange-rates?currency=BRL',parse:coinbase}]},
+  local:{label:'Vale dos Sinos',minutes:5,view:function(){stories('local');},urls:[
+    {url:'https://www.abcmais.com/wp-json/wp/v2/posts?per_page=40&_fields=date_gmt,title,link',parse:function(data){return wordpress(data,"ABCmais");}},
+    rss('https://www.abcmais.com/feed/','ABCmais')]},
+  world:{label:'Mundo',minutes:5,view:function(){stories('world');},urls:[
+    {url:'https://www.infomoney.com.br/wp-json/wp/v2/posts?categories=258156&per_page=10&_fields=date_gmt,title,link',parse:function(data){return wordpress(data,'InfoMoney');}},
+    rss('https://g1.globo.com/rss/g1/mundo/?format=xml','g1'),
+    rss('https://agenciabrasil.ebc.com.br/rss/internacional/feed.xml','Agência Brasil')]}
+};
+var keys=Object.keys(feeds);
+function status(){
+  var busy=false,problems=[],next=Infinity;
+  keys.forEach(function(key){
+    var feed=feeds[key];
+    if(feed.busy)busy=true;
+    if(feed.failed)problems.push(feed.label);
+    next=Math.min(next,feed.due);
+    put(key+'Check',feed.busy?'Consultando…':(feed.failed?'Falha · ':'')+time(feed.at,true));
+    el(key+'Check').className=feed.failed?'warn':'';
+  });
+  var offline=navigator.onLine===false;
+  el('state').className='status '+(problems.length||offline?'warn':'');
+  put('status',offline?'Sem internet · dados salvos':busy?'Consultando fontes…':problems.length?(problems.length===1?problems[0]+' sem atualização':problems.length+' fontes com falha'):'4 fontes consultadas');
+  var seconds=Math.max(0,Math.ceil((next-Date.now())/1000));
+  put('sync',offline?'↻ Tentar novamente':busy?'Atualizando…':'↻ Próxima consulta em '+Math.floor(seconds/60)+':'+pad(seconds%60));
+}
+function load(key,force){
+  var f=feeds[key],now=Date.now();
+  if(f.busy&&now-f.started>45000){f.busy=false;f.due=0;}
+  if(f.busy||(!force&&now<f.due)||(force&&now-f.started<5000))return;
+  f.busy=true;f.started=now;
+  var combined=[];
+  function finish(data){
+    if(f.started!==now)return;
+    f.busy=false;f.failed=!data;
+    if(data&&(key==='world'||key==='local')&&f.data&&f.data[0].at>data[0].at){
+      f.failed=true;
+      data=null;
+    }
+    f.due=Date.now()+(data?f.minutes:1)*60000;
+    if(data){
+      f.data=data;f.at=Date.now();
+      save('orbit3-'+key,{data:data,at:f.at});
+      f.view(data);
+    }else if(!f.data){
+      if(key==='weather')put('condition','Tempo indisponível');
+      else if(key==='market')symbols.forEach(function(s){put(s+'at','Sem cotação');});
+      else put(key+'Stories','Sem conexão com a fonte. Nova tentativa em 1 min.');
+    }
+    status();
+  }
+  function attempt(i){
+    if(f.started!==now)return;
+    var source=f.urls[i];
+    if(key==='world'&&i===2&&combined.length){finish(selectNews(combined,false));return;}
+    if(!source){finish(null);return;}
+    var xhr=new XMLHttpRequest(),done=false;
+    function fallback(){
+      if(done)return;
+      done=true;attempt(i+1);
+    }
+    xhr.onerror=xhr.ontimeout=xhr.onabort=fallback;
+    xhr.onload=function(){
+      if(done)return;
       var data;
-      try { data = JSON.parse(xhr.responseText); } catch (error) { fail(); return; }
-      if (xhr.status < 200 || xhr.status >= 300 || !validWeather(data)) { fail(); return; }
-      requestPending = false;
-      weatherFailed = false;
-      weather = { at: Date.now(), data: data };
-      save('weather', weather);
-      drawWeather();
+      try{if(xhr.status===200)data=source.parse(JSON.parse(xhr.responseText));}catch(error){}
+      if(!data){fallback();return;}
+      done=true;
+      if(key==='world'&&i<2){
+        combined=combined.concat(data);
+        attempt(i+1);
+      }else finish(data);
     };
-    xhr.onerror = xhr.ontimeout = fail;
-    try {
-      xhr.open('GET', 'https://api.open-meteo.com/v1/forecast?latitude=-29.69&longitude=-51.46&current=temperature_2m,weather_code&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=America%2FSao_Paulo&forecast_days=3', true);
-      xhr.timeout = 12000;
-      xhr.send();
-    } catch (error) { fail(); }
+    try{
+      var url=source.url;
+      if(url.indexOf('rss2json')===-1)url+=(url.indexOf('?')===-1?'?':'&')+'_='+now;
+      xhr.open('GET',url,true);xhr.timeout=12000;xhr.send();
+    }catch(error){fallback();}
   }
-
-  var options = read('options') || {};
-  var notes = options.notes || [];
-  var night = options.night !== false;
-  var weather = read('weather');
-  var weatherFailed = false, lastAttempt = 0, requestPending = false;
-  var articles = read('articles'), offset = 0;
-  var quotes = read('quotes');
-  function stamp(at) {
-    var d = new Date(at - 10800000);
-    return pad(d.getUTCDate()) + '/' + pad(d.getUTCMonth()+1) + ' ' + pad(d.getUTCHours()) + ':' + pad(d.getUTCMinutes());
+  attempt(0);
+}
+function refresh(force){
+  keys.forEach(function(key){load(key,force);});
+  status();
+}
+keys.forEach(function(key){
+  var f=feeds[key],cache=read('orbit3-'+key);
+  var row=add(el('checks'),'div','line');
+  add(row,'span','',f.label+' · '+f.minutes+' min');
+  add(row,'span','').id=key+'Check';
+  f.due=0;f.started=0;
+  if(cache&&cache.data){
+    f.data=cache.data;f.at=cache.at;f.view(f.data);
   }
-  function drawWeather() {
-    if (!weather || !validWeather(weather.data)) {
-      put('condition','Tempo indisponível');
-      return;
-    }
-    var data = weather.data, code = data.current.weather_code;
-    put('weather-status','Open-Meteo · ' + stamp(weather.at));
-    put('icon',code < 2 ? '☀' : code < 49 ? '☁' : code >= 95 ? 'ϟ' : '☂');
-    put('temp',Math.round(data.current.temperature_2m)+'°');
-    put('condition',weatherName(code));
-    put('forecast','');
-    data.daily.time.slice(0,3).forEach(function(day,i){
-      var card = document.createElement('div'), daily = data.daily;
-      card.className = 'day';
-      part(card,'span',weekdays[new Date(day+'T12:00:00Z').getUTCDay()].slice(0,3).toUpperCase()+' · '+day.slice(-2));
-      part(card,'strong',Math.round(daily.temperature_2m_min[i])+'° / '+Math.round(daily.temperature_2m_max[i])+'°');
-      var rain = daily.precipitation_probability_max[i];
-      part(card,'span',rain == null ? '—' : rain+'% de chuva');
-      el('forecast').appendChild(card);
-    });
-  }
-  function get(url,success,fail){
-    var xhr = new XMLHttpRequest();
-    xhr.onload = function(){
-      try {
-        if(xhr.status === 200 && success(JSON.parse(xhr.responseText))) return;
-      } catch(error) {}
-      fail();
-    };
-    xhr.onerror = xhr.ontimeout = fail;
-    xhr.open('GET',url,true);
-    xhr.timeout = 11000;
-    xhr.send();
-  }
-  var symbols = ['USD','EUR','BTC'];
-  function drawQuotes(){
-    symbols.forEach(function(symbol){
-      if(!quotes) { put(symbol+'time','Indisponível'); return; }
-      var parts = quotes[symbol].toFixed(symbol === 'BTC' ? 0 : 2).split('.');
-      parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g,'.');
-      put(symbol,'R$ '+parts.join(','));
-      put(symbol+'time',quotes.source+' · '+stamp(quotes.at));
-    });
-  }
-  function receive(values,source){
-    if(!symbols.every(function(s){return values[s]>0 && isFinite(values[s]);})) return false;
-    values.at = Date.now();
-    values.source = source;
-    quotes = values;
-    save('quotes',quotes);
-    drawQuotes();
-    return true;
-  }
-  function markets(){
-    get('https://api.coinbase.com/v2/exchange-rates?currency=BRL',function(response){
-      var rates = response.data.rates;
-      return receive({USD:1/rates.USD,EUR:1/rates.EUR,BTC:1/rates.BTC},'Coinbase');
-    },function(){
-      get('https://economia.awesomeapi.com.br/json/last/USD-BRL,EUR-BRL,BTC-BRL',function(data){
-        return receive({USD:+data.USDBRL.bid,EUR:+data.EURBRL.bid,BTC:+data.BTCBRL.bid},'AwesomeAPI');
-      },drawQuotes);
-    });
-  }
-  function headlines(){
-    if(!articles){put('stories','Notícias indisponíveis. Nova tentativa automática.');return;}
-    put('source',articles.source+' · '+stamp(articles.at));
-    put('stories','');
-    for(var i=0;i<Math.min(3,articles.items.length);i++){
-      var item = articles.items[(offset+i)%articles.items.length];
-      var link = document.createElement('a');
-      link.className='story';
-      link.href=item.link;
-      link.target='_blank';
-      link.rel='noopener noreferrer';
-      part(link,'span',item.title);
-      el('stories').appendChild(link);
-    }
-    offset=(offset+3)%articles.items.length;
-  }
-  function news(){
-    function accept(items,source){
-      items=items.filter(function(item){return item.title && /^https:\/\//.test(item.link);});
-      if(!items.length)return false;
-      articles={items:items,source:source,at:Date.now()};
-      save('articles',articles);
-      offset=0;
-      headlines();
-      return true;
-    }
-    var feed='https://g1.globo.com/rss/g1/mundo/';
-    get('https://api.rss2json.com/v1/api.json?rss_url='+encodeURIComponent(feed),function(data){
-      return accept(data.items.map(function(i){return {title:i.title,link:i.link};}),'g1');
-    },function(){
-      get('https://api.allorigins.win/get?url='+encodeURIComponent(feed),function(data){
-        var xml=new DOMParser().parseFromString(data.contents,'text/xml');
-        return accept(Array.prototype.map.call(xml.querySelectorAll('item'),function(item){
-          return {title:item.querySelector('title').textContent,link:item.querySelector('link').textContent};
-        }).slice(0,12),'g1');
-      },headlines);
-    });
-  }
-  el('edit').onclick=el('add').onclick=function(){
-    el('settings').hidden=false;
-    el('notes-input').value=notes.join('\n');
-    el('night').checked=night;
-  };
-  el('cancel').onclick=function(){el('settings').hidden=true;};
-  el('settings').onsubmit=function(event){
-    event.preventDefault();
-    notes=el('notes-input').value.split(/\r?\n/).filter(function(line){return line.trim();}).slice(0,5);
-    night=el('night').checked;
-    drawNotes();
-    if(save('options',{night:night,notes:notes}))el('settings').hidden=true;
-    else put('warning','Armazenamento bloqueado. Alterações válidas nesta sessão.');
-  };
-  updateClock();
-  drawNotes();
-  if(weather)drawWeather();
-  if(articles)headlines();
-  if(quotes)drawQuotes();
-  setInterval(updateClock,1000);
-  setInterval(function(){if(articles)headlines();},18000);
-  function refresh(){refreshWeather();news();markets();}
-  refresh();
-  setInterval(refresh,600000);
-  window.addEventListener('online',refresh);
+});
+el('localNext').onclick=function(){stories('local',true);};
+el('worldNext').onclick=function(){stories('world',true);};
+el('edit').onclick=el('state').onclick=el('note').onclick=function(){
+  el('notes').value=notes.join('\n');
+  el('night').checked=options.night!==false;
+  el('overlay').hidden=false;
+};
+el('close').onclick=function(){el('overlay').hidden=true;};
+el('settings').onsubmit=function(e){
+  e.preventDefault();
+  notes=el('notes').value.split(/\r?\n/).filter(function(s){return s.trim();}).slice(0,5);
+  options.notes=notes;options.night=el('night').checked;
+  noteIndex=0;mural();tick();
+  if(save('options',options))el('overlay').hidden=true;
+  else put('warning','O navegador bloqueou o armazenamento. Ajustes válidos nesta sessão.');
+};
+el('force').onclick=el('sync').onclick=function(){refresh(true);};
+var lastTick=Date.now();
+function pulse(){
+  var now=Date.now();
+  tick();
+  if(!document.hidden)refresh(now-lastTick>60000||now<lastTick);
+  lastTick=now;
+}
+function resume(){
+  if(document.hidden)return;
+  tick();
+  keys.forEach(function(key){
+    var f=feeds[key];
+    load(key,f.failed||Date.now()-f.started>60000);
+  });
+  status();
+}
+window.addEventListener('online',resume);
+window.addEventListener('offline',status);
+window.addEventListener('pageshow',resume);
+document.addEventListener('visibilitychange',resume);
+window.addEventListener('resize',landscape);
+setInterval(pulse,1000);
+setInterval(function(){stories('local',true);stories('world',true);mural();},20000);
+tick();mural();refresh(true);
 }());
-</script></body></html>
+</script>
+</body></html>
+
