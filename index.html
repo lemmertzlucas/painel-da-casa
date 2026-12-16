@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Painel da Casa">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#111923">
+<title>Painel da Casa</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:#111923;color:#f3f5f6;font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif}
+body{background:radial-gradient(ellipse at 83% 0%,#233d43 0,transparent 57%),#111923}
+button,textarea,select,input{font:inherit}
+button{cursor:pointer;color:inherit}
+button:focus,textarea:focus,select:focus,a:focus{outline:2px solid #aee2ce;outline-offset:3px}
+[hidden]{display:none!important}
+.shell{max-width:1440px;margin:auto;padding:4vh 5vw 3vh}
+header,footer,.strip,.controls{display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;-webkit-justify-content:space-between;justify-content:space-between}
+.brand{margin:0;font-size:18px;font-weight:600;letter-spacing:.03em}
+.brand:before{content:"";display:inline-block;width:10px;height:10px;margin-right:11px;border-radius:50%;background:#aee2ce;box-shadow:0 0 16px #aee2ce}
+.place{color:#c4d2d6;font-size:14px;text-align:right;margin-left:12px}
+.stage{margin:3vh 0 2vh;border:1px solid #46575e;border-radius:22px;background:#18262f;background:linear-gradient(145deg,rgba(35,55,63,.84),rgba(17,28,39,.96));box-shadow:0 24px 60px rgba(0,0,0,.22);overflow:hidden}
+.slide{min-height:64vh;padding:6vh 6vw;display:-webkit-flex;display:flex;-webkit-flex-direction:column;flex-direction:column;-webkit-justify-content:center;justify-content:center}
+.kicker{margin:0 0 2vh;color:#aee2ce;font-size:14px;font-weight:700;letter-spacing:.16em;text-transform:uppercase}
+.clock{font-size:22vw;font-weight:600;line-height:.88;letter-spacing:-.075em;font-variant-numeric:tabular-nums;margin:2vh 0 4vh}
+.date{margin:0;color:#dee7e9;font-size:4vw;font-weight:500}
+.strip{margin-top:5vh;padding-top:2vh;border-top:1px solid #46575e;color:#c4d2d6;font-size:17px;-webkit-flex-wrap:wrap;flex-wrap:wrap}
+.strip span{margin:3px 12px 3px 0}
+h2{font-size:6vw;line-height:1.04;font-weight:600;letter-spacing:-.045em;margin:0 0 2vh}
+.current{font-size:5vw;margin:0 0 1vh;color:#f3f5f6}
+.sub,.status{color:#c4d2d6;margin:0;font-size:16px}
+.forecast{display:-webkit-flex;display:flex;margin:3vh -5px 2vh}
+.day{-webkit-flex:1;flex:1;min-width:0;padding:12px;margin:0 5px;border:1px solid #46575e;background:#17242e;border-radius:12px}
+.day span,.day strong{display:block}
+.day span{color:#c4d2d6;font-size:14px;margin:3px 0}
+.day strong{font-size:24px;margin:6px 0}
+.attribution{color:#aee2ce}
+.notes{margin:0;padding-left:1.25em;font-size:3.3vw;color:#dee7e9}
+.notes li{margin:.42em 0;overflow-wrap:break-word}
+.controls{margin-left:-5px;-webkit-flex-wrap:wrap;flex-wrap:wrap;-webkit-justify-content:flex-start;justify-content:flex-start}
+.control{min-height:42px;border:1px solid #576a70;border-radius:9px;background:#192630;padding:6px 11px;margin:3px 5px;font-size:14px}
+.control[aria-current="true"]{color:#172724;background:#aee2ce;border-color:#aee2ce}
+.progress{height:3px;background:#344850}
+.progress span{display:block;height:100%;width:0;background:#aee2ce}
+.settings{max-width:570px;margin:2vh 0 0 auto;padding:20px;background:#182630;border:1px solid #576a70;border-radius:14px}
+.settings h2{font-size:24px;letter-spacing:0}
+.settings label{display:block;margin:14px 0 7px;color:#dee7e9}
+.settings textarea,.settings select{width:100%;padding:8px;border:1px solid #576a70;border-radius:7px;color:#f3f5f6;background:#101a23}
+.settings textarea{min-height:105px;resize:vertical}
+.settings .control{margin-left:0;margin-top:16px}
+.night{background:#110f14}
+.night .stage,.night .day,.night .control,.night .settings{background:#211923;border-color:#5e4652}
+.night .kicker,.night .brand:before,.night .attribution{color:#f1ae87}
+.night .brand:before,.night .progress span,.night .control[aria-current="true"]{background:#f1ae87}
+.night .control[aria-current="true"]{border-color:#f1ae87}
+@media(min-width:1250px){.clock{font-size:270px}.date{font-size:50px}h2{font-size:75px}.current{font-size:60px}.notes{font-size:40px}}
+@media(max-width:600px){.shell{padding:4vh 4vw}.slide{padding:4vh 5vw;min-height:64vh}.clock{font-size:24vw}.date{font-size:6vw}h2{font-size:10vw}.current{font-size:8vw}.notes{font-size:5vw}.day{padding:8px 6px}.day strong{font-size:18px}.day span{font-size:12px}footer{-webkit-align-items:flex-start;align-items:flex-start}.control{padding:6px 8px;margin:3px}.strip{font-size:14px}.status,.sub{font-size:14px}}
+@media(max-height:580px) and (orientation:landscape){.clock{font-size:34vh}.slide{padding-top:3vh;padding-bottom:3vh}.date{font-size:7vh}h2{font-size:9vh}.current{font-size:8vh}.notes{font-size:5vh}}
+</style>
+</head>
+<body>
+<div class="shell">
+<header><h1 class="brand">Painel da Casa</h1><span class="place">Montenegro · RS</span></header>
+<main class="stage" aria-label="Painel de informações">
+<section class="slide" id="slide-clock" aria-labelledby="greeting">
+<p class="kicker" id="greeting">Relógio</p>
+<p class="clock"><time id="clock">--:--</time></p>
+<p class="date" id="date"></p>
+<div class="strip"><span id="clock-weather">Consultando o tempo…</span><span>Hora de Brasília</span></div>
+</section>
+<section class="slide" id="slide-weather" aria-labelledby="weather-heading" hidden>
+<p class="kicker">Previsão do tempo</p><h2 id="weather-heading">Montenegro</h2>
+<p class="current" id="weather-current">Consultando…</p>
+<p class="sub" id="weather-status" role="status"></p>
+<div class="forecast" id="forecast" aria-label="Previsão para os próximos dias"></div>
+<p class="status">Fonte <a class="attribution" href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo</a></p>
+</section>
+<section class="slide" id="slide-notes" aria-labelledby="notes-heading" hidden>
+<p class="kicker">Mural</p><h2 id="notes-heading">Lembretes da casa</h2>
+<p class="sub" id="empty-notes">Toque em Ajustes para editar os lembretes deste aparelho.</p>
+<ul class="notes" id="notes"></ul>
+</section>
+<div class="progress" aria-hidden="true"><span id="progress"></span></div>
+</main>
+<footer>
+<nav class="controls" aria-label="Telas do painel">
+<button class="control" data-slide="0" aria-current="true">Relógio</button>
+<button class="control" data-slide="1">Tempo</button>
+<button class="control" data-slide="2">Mural</button>
+<button class="control" id="pause">Pausar</button>
+</nav>
+<button class="control" id="settings-toggle" aria-expanded="false" aria-controls="settings">Ajustes</button>
+</footer>
+<form class="settings" id="settings" hidden>
+<h2>Ajustes do painel</h2>
+<label for="notes-input">Lembretes · até 5 linhas</label>
+<textarea id="notes-input" maxlength="250" placeholder="Um lembrete por linha"></textarea>
+<label for="interval">Tempo em cada tela</label><select id="interval"><option value="10">10 segundos</option><option value="20">20 segundos</option><option value="30">30 segundos</option><option value="60">1 minuto</option></select>
+<label><input type="checkbox" id="night"> Modo noturno automático das 22h às 7h</label>
+<button class="control" type="submit">Salvar</button><button class="control" id="cancel" type="button">Cancelar</button>
+<p class="status" id="settings-status" role="status"></p>
+</form>
+</div>
+<script>
+(function () {
+  'use strict';
+  function el(id) { return document.getElementById(id); }
+  function put(id, value) { el(id).textContent = value; }
+  function read(key) {
+    try { return JSON.parse(localStorage.getItem('painel-casa-' + key)); }
+    catch (error) { return null; }
+  }
+  function save(key, value) {
+    try { localStorage.setItem('painel-casa-' + key, JSON.stringify(value)); return true; }
+    catch (error) { return false; }
+  }
+  function pad(number) { return ('0' + number).slice(-2); }
+  var weekdays = ['domingo','segunda-feira','terça-feira','quarta-feira','quinta-feira','sexta-feira','sábado'];
+  var months = ['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
+  var slides = ['slide-clock','slide-weather','slide-notes'];
+  var buttons = document.querySelectorAll('[data-slide]');
+  var options = read('options') || {};
+  var interval = [10,20,30,60].indexOf(options.interval) >= 0 ? options.interval : 20;
+  var night = options.night !== false;
+  var notes = Array.isArray(options.notes) ? options.notes.slice(0, 5) : [];
+  var index = 0;
+  var paused = false;
+  var expires = 0;
+  var weather = read('weather');
+  var requestPending = false;
+  var lastAttempt = 0;
+  var weatherFailed = false;
+
+  function updateClock() {
+    var brazil = new Date(Date.now() - 3 * 60 * 60 * 1000);
+    var hour = brazil.getUTCHours();
+    var weekday = weekdays[brazil.getUTCDay()];
+    put('clock', pad(hour) + ':' + pad(brazil.getUTCMinutes()));
+    put('date', weekday.charAt(0).toUpperCase() + weekday.slice(1) + ', ' + brazil.getUTCDate() + ' de ' + months[brazil.getUTCMonth()]);
+    put('greeting', hour < 5 ? 'Boa madrugada' : hour < 12 ? 'Bom dia' : hour < 18 ? 'Boa tarde' : 'Boa noite');
+    document.body.className = night && (hour >= 22 || hour < 7) ? 'night' : '';
+  }
+
+  function show(next) {
+    index = (next + slides.length) % slides.length;
+    for (var i = 0; i < slides.length; i++) {
+      el(slides[i]).hidden = i !== index;
+      if (i === index) { buttons[i].setAttribute('aria-current', 'true'); }
+      else { buttons[i].removeAttribute('aria-current'); }
+    }
+    expires = Date.now() + interval * 1000;
+    el('progress').style.width = '0%';
+  }
+
+  function tick() {
+    updateClock();
+    if (paused || !el('settings').hidden) { return; }
+    var remaining = expires - Date.now();
+    if (remaining <= 0) { show(index + 1); return; }
+    el('progress').style.width = Math.max(0, 100 - remaining / (interval * 10)) + '%';
+  }
+
+  function drawNotes() {
+    var list = el('notes');
+    list.textContent = '';
+    el('empty-notes').hidden = notes.length > 0;
+    notes.forEach(function (note) {
+      var item = document.createElement('li');
+      item.textContent = note;
+      list.appendChild(item);
+    });
+  }
+
+  function part(parent, tag, value) {
+    var node = document.createElement(tag);
+    node.textContent = value;
+    parent.appendChild(node);
+  }
+
+  function weatherName(code) {
+    if (code === 0) { return 'Céu limpo'; }
+    if (code <= 2) { return 'Parcialmente nublado'; }
+    if (code === 3) { return 'Encoberto'; }
+    if (code <= 48) { return 'Neblina'; }
+    if (code <= 57) { return 'Garoa'; }
+    if (code <= 67) { return 'Chuva'; }
+    if (code <= 77) { return 'Neve'; }
+    if (code <= 82) { return 'Pancadas de chuva'; }
+    if (code <= 86) { return 'Pancadas de neve'; }
+    return 'Trovoadas';
+  }
+
+  function validWeather(data) {
+    return data && data.current && typeof data.current.temperature_2m === 'number' &&
+      typeof data.current.weather_code === 'number' && data.daily &&
+      Array.isArray(data.daily.time) && Array.isArray(data.daily.temperature_2m_min) &&
+      Array.isArray(data.daily.temperature_2m_max) && Array.isArray(data.daily.precipitation_probability_max);
+  }
+
+  function drawWeather() {
+    var data = weather && weather.data;
+    var forecast = el('forecast');
+    forecast.textContent = '';
+    if (!validWeather(data)) {
+      put('clock-weather', weatherFailed ? 'Previsão indisponível' : 'Consultando o tempo…');
+      put('weather-current', weatherFailed ? 'Previsão indisponível' : 'Consultando…');
+      put('weather-status', weatherFailed ? 'O painel tentará atualizar automaticamente.' : '');
+      return;
+    }
+    var stale = Date.now() - weather.at > 60 * 60 * 1000;
+    var current = Math.round(data.current.temperature_2m) + ' °C · ' + weatherName(data.current.weather_code);
+    put('clock-weather', stale ? 'Previsão desatualizada' : current);
+    put('weather-current', current);
+    var fetched = new Date(weather.at - 3 * 60 * 60 * 1000);
+    var stamp = pad(fetched.getUTCDate()) + '/' + pad(fetched.getUTCMonth() + 1) + ' às ' +
+      pad(fetched.getUTCHours()) + ':' + pad(fetched.getUTCMinutes());
+    put('weather-status', (stale ? 'Previsão desatualizada · Última consulta em ' : 'Consultado em ') + stamp);
+    data.daily.time.slice(0, 3).forEach(function (day, i) {
+      var fields = day.split('-');
+      var weekday = (new Date(Date.UTC(+fields[0], +fields[1] - 1, +fields[2]))).getUTCDay();
+      var card = document.createElement('div');
+      var minimum = data.daily.temperature_2m_min[i];
+      var maximum = data.daily.temperature_2m_max[i];
+      var chance = data.daily.precipitation_probability_max[i];
+      card.className = 'day';
+      part(card, 'span', weekdays[weekday].slice(0, 3) + ' · ' + fields[2] + '/' + fields[1]);
+      part(card, 'strong', typeof minimum === 'number' && typeof maximum === 'number' ?
+        Math.round(minimum) + '° / ' + Math.round(maximum) + '°' : '—');
+      part(card, 'span', typeof chance === 'number' ? chance + '% de chuva' : 'Chuva sem previsão');
+      forecast.appendChild(card);
+    });
+  }
+
+  function refreshWeather() {
+    if (requestPending || Date.now() - lastAttempt < 60000) { return; }
+    requestPending = true;
+    lastAttempt = Date.now();
+    var xhr = new XMLHttpRequest();
+    function fail() {
+      requestPending = false;
+      weatherFailed = true;
+      drawWeather();
+    }
+    xhr.onload = function () {
+      var data;
+      try { data = JSON.parse(xhr.responseText); } catch (error) { fail(); return; }
+      if (xhr.status < 200 || xhr.status >= 300 || !validWeather(data)) { fail(); return; }
+      requestPending = false;
+      weatherFailed = false;
+      weather = { at: Date.now(), data: data };
+      save('weather', weather);
+      drawWeather();
+    };
+    xhr.onerror = xhr.ontimeout = fail;
+    try {
+      xhr.open('GET', 'https://api.open-meteo.com/v1/forecast?latitude=-29.69&longitude=-51.46&current=temperature_2m,weather_code&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=America%2FSao_Paulo&forecast_days=3', true);
+      xhr.timeout = 12000;
+      xhr.send();
+    } catch (error) { fail(); }
+  }
+
+  function toggleSettings(open) {
+    el('settings').hidden = !open;
+    el('settings-toggle').setAttribute('aria-expanded', String(open));
+    if (open) {
+      el('notes-input').value = notes.join('\n');
+      el('interval').value = String(interval);
+      el('night').checked = night;
+      put('settings-status', '');
+      el('notes-input').focus();
+    } else {
+      show(index);
+      el('settings-toggle').focus();
+    }
+  }
+
+  for (var i = 0; i < buttons.length; i++) {
+    buttons[i].addEventListener('click', function () { show(+this.getAttribute('data-slide')); });
+  }
+  el('pause').addEventListener('click', function () {
+    paused = !paused;
+    put('pause', paused ? 'Retomar' : 'Pausar');
+    if (!paused) { show(index); }
+  });
+  el('settings-toggle').addEventListener('click', function () { toggleSettings(el('settings').hidden); });
+  el('cancel').addEventListener('click', function () { toggleSettings(false); });
+  el('settings').addEventListener('submit', function (event) {
+    event.preventDefault();
+    notes = el('notes-input').value.split(/\r?\n/).map(function (line) { return line.trim(); })
+      .filter(function (line) { return line.length > 0; }).slice(0, 5);
+    interval = +el('interval').value;
+    night = el('night').checked;
+    var saved = save('options', { notes: notes, interval: interval, night: night });
+    drawNotes();
+    show(2);
+    updateClock();
+    if (saved) { toggleSettings(false); }
+    else { put('settings-status', 'Ajustes aplicados nesta sessão. O navegador bloqueou o armazenamento.'); }
+  });
+
+  show(0);
+  drawNotes();
+  drawWeather();
+  tick();
+  refreshWeather();
+  setInterval(tick, 250);
+  setInterval(refreshWeather, 15 * 60 * 1000);
+  window.addEventListener('online', refreshWeather);
+  document.addEventListener('visibilitychange', function () {
+    if (!document.hidden) {
+      show(index);
+      updateClock();
+      drawWeather();
+      if (!weather || Date.now() - weather.at >= 15 * 60 * 1000) { refreshWeather(); }
+    }
+  });
+}());
+</script>
+</body>
+</html>
