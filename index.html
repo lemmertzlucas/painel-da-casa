@@ -112,7 +112,7 @@ header{height:7vh}.hero{height:30vh}.clockbox{width:48%;padding-left:2vmin}#cloc
 </main>
 <div class="overlay" id="overlay" hidden>
 <form class="panel" id="settings">
-<div class="row"><b>Últimas consultas</b><button type="button" id="close">Fechar ×</button></div>
+<div class="row"><b>Últimas consultas</b><small>Orbit 3.1</small><button type="button" id="close">Fechar ×</button></div>
 <div id="checks"></div>
 <label for="notes">Mural deste aparelho · até cinco lembretes</label>
 <textarea id="notes" maxlength="250" placeholder="Um por linha"></textarea>
@@ -300,10 +300,17 @@ function cleanTitle(text){
     return String.fromCharCode(n.charAt(0)==='x'?parseInt(n.slice(1),16):parseInt(n,10));
   }).replace(/&amp;/g,'&').replace(/&quot;/g,'"').replace(/&nbsp;/g,' ').trim();
 }
+// Both WordPress and rss2json supply UTC values. Older Safari versions
+// disagree on which date strings they can parse.
+function newsTime(value){
+  var parts=/^(\d{4})-(\d{2})-(\d{2})[T ](\d{2}):(\d{2}):(\d{2})/.exec(value);
+  if(parts)return Date.UTC(+parts[1],+parts[2]-1,+parts[3],+parts[4],+parts[5],+parts[6]);
+  return Date.parse(value);
+}
 function selectNews(items,local){
   var found=[],seen={};
   items.forEach(function(item){
-    if(!item.title||!item.link||!item.at||item.at>Date.now()+300000)return;
+    if(!item.title||!item.link||!item.at||!isFinite(item.at))return;
     if(local){
       if(!/^https:\/\/(www\.)?abcmais\.com\//.test(item.link))return;
       if(!regional.test(item.title+' '+item.link.replace(/-/g,' ')))return;
@@ -316,15 +323,34 @@ function selectNews(items,local){
 }
 function wordpress(data,source){
   return selectNews(data.map(function(p){
-    return {title:cleanTitle(p.title.rendered),link:p.link,at:Date.parse(p.date_gmt+'Z'),source:source};
+    return {title:cleanTitle(p.title.rendered),link:p.link,at:newsTime(p.date_gmt),source:source};
   }),source==='ABCmais');
 }
 function rss(url,source){
   return {url:'https://api.rss2json.com/v1/api.json?rss_url='+encodeURIComponent(url),parse:function(data){
     return selectNews(data.items.map(function(p){
-      return {title:cleanTitle(p.title),link:p.link,at:Date.parse(p.pubDate.replace(' ','T')+'Z'),source:source};
+      return {title:cleanTitle(p.title),link:p.link,at:newsTime(p.pubDate),source:source};
     }),source==='ABCmais');
   }};
+}
+function g1Feed(text){
+  var xml=new DOMParser().parseFromString(text,'text/xml');
+  var items=xml.getElementsByTagName('item'),articles=[];
+  for(var i=0;i<items.length;i++){
+    var title=items[i].getElementsByTagName('title')[0];
+    var link=items[i].getElementsByTagName('link')[0];
+    var date=items[i].getElementsByTagName('pubDate')[0];
+    if(title&&link&&date){
+      articles.push({title:cleanTitle(title.textContent),link:link.textContent.trim(),
+        at:newsTime(date.textContent.trim()),source:'g1'});
+    }
+  }
+  return selectNews(articles,false);
+}
+function posts(path,source){
+  var query=source==='ABCmais'?'per_page=40':'categories=258156&per_page=10';
+  return {url:path+'?'+query+'&_fields=date_gmt,title,link',
+    parse:function(data){return wordpress(data,source);}};
 }
 var offsets={local:0,world:0};
 function stories(key,advance){
@@ -350,10 +376,13 @@ var feeds={
     {url:'https://economia.awesomeapi.com.br/json/last/USD-BRL,EUR-BRL,BTC-BRL',parse:quoteData},
     {url:'https://api.coinbase.com/v2/exchange-rates?currency=BRL',parse:coinbase}]},
   local:{label:'Vale dos Sinos',minutes:5,view:function(){stories('local');},urls:[
-    {url:'https://www.abcmais.com/wp-json/wp/v2/posts?per_page=40&_fields=date_gmt,title,link',parse:function(data){return wordpress(data,"ABCmais");}},
+    posts('/orbit-vale.json','ABCmais'),
+    posts('https://www.abcmais.com/wp-json/wp/v2/posts','ABCmais'),
     rss('https://www.abcmais.com/feed/','ABCmais')]},
   world:{label:'Mundo',minutes:5,view:function(){stories('world');},urls:[
-    {url:'https://www.infomoney.com.br/wp-json/wp/v2/posts?categories=258156&per_page=10&_fields=date_gmt,title,link',parse:function(data){return wordpress(data,'InfoMoney');}},
+    posts('/orbit-mundo.json','InfoMoney'),
+    {url:'/orbit-g1.xml',xml:true,parse:g1Feed},
+    posts('https://www.infomoney.com.br/wp-json/wp/v2/posts','InfoMoney'),
     rss('https://g1.globo.com/rss/g1/mundo/?format=xml','g1'),
     rss('https://agenciabrasil.ebc.com.br/rss/internacional/feed.xml','Agência Brasil')]}
 };
@@ -383,9 +412,10 @@ function load(key,force){
   function finish(data){
     if(f.started!==now)return;
     f.busy=false;f.failed=!data;
-    if(data&&(key==='world'||key==='local')&&f.data&&f.data[0].at>data[0].at){
-      f.failed=true;
-      data=null;
+    if(data&&(key==='world'||key==='local')&&f.data){
+      // Keep recent headlines when only one publisher responds.
+      var recent=f.data.filter(function(item){return item.at>=Date.now()-86400000;});
+      data=selectNews(data.concat(recent),key==='local');
     }
     f.due=Date.now()+(data?f.minutes:1)*60000;
     if(data){
@@ -395,7 +425,7 @@ function load(key,force){
     }else if(!f.data){
       if(key==='weather')put('condition','Tempo indisponível');
       else if(key==='market')symbols.forEach(function(s){put(s+'at','Sem cotação');});
-      else put(key+'Stories','Sem conexão com a fonte. Nova tentativa em 1 min.');
+      else put(key+'Stories','Sem notícias disponíveis. Nova tentativa em 1 min.');
     }
     status();
   }
@@ -413,18 +443,26 @@ function load(key,force){
     xhr.onload=function(){
       if(done)return;
       var data;
-      try{if(xhr.status===200)data=source.parse(JSON.parse(xhr.responseText));}catch(error){}
+      try{
+        if(xhr.status===200){
+          data=source.parse(source.xml?xhr.responseText:JSON.parse(xhr.responseText));
+        }
+      }catch(error){data=null;}
       if(!data){fallback();return;}
       done=true;
       if(key==='world'&&i<2){
         combined=combined.concat(data);
+        if(i===0&&!f.data){
+          f.data=data;
+          f.view(data);
+        }
         attempt(i+1);
       }else finish(data);
     };
     try{
       var url=source.url;
       if(url.indexOf('rss2json')===-1)url+=(url.indexOf('?')===-1?'?':'&')+'_='+now;
-      xhr.open('GET',url,true);xhr.timeout=12000;xhr.send();
+      xhr.open('GET',url,true);xhr.timeout=source.url.charAt(0)==='/'?8500:6500;xhr.send();
     }catch(error){fallback();}
   }
   attempt(0);
