@@ -371,15 +371,15 @@ function stories(key,advance){
   }
 }
 var feeds={
-  weather:{label:'Tempo',minutes:10,view:weatherView,urls:[{url:weatherUrl,parse:weatherData}]},
-  market:{label:'Cotações',minutes:5,view:quoteView,urls:[
+  weather:{label:'Tempo',minutes:15,view:weatherView,urls:[{url:weatherUrl,parse:weatherData}]},
+  market:{label:'Cotações',minutes:15,view:quoteView,urls:[
     {url:'https://economia.awesomeapi.com.br/json/last/USD-BRL,EUR-BRL,BTC-BRL',parse:quoteData},
     {url:'https://api.coinbase.com/v2/exchange-rates?currency=BRL',parse:coinbase}]},
-  local:{label:'Vale dos Sinos',minutes:5,view:function(){stories('local');},urls:[
+  local:{label:'Vale dos Sinos',minutes:15,view:function(){stories('local');},urls:[
     posts('/orbit-vale.json','ABCmais'),
     posts('https://www.abcmais.com/wp-json/wp/v2/posts','ABCmais'),
     rss('https://www.abcmais.com/feed/','ABCmais')]},
-  world:{label:'Mundo',minutes:5,view:function(){stories('world');},urls:[
+  world:{label:'Mundo',minutes:15,view:function(){stories('world');},urls:[
     posts('/orbit-mundo.json','InfoMoney'),
     {url:'/orbit-g1.xml',xml:true,parse:g1Feed},
     posts('https://www.infomoney.com.br/wp-json/wp/v2/posts','InfoMoney'),
